@@ -14,13 +14,13 @@
     --graph-editor-text: var(--bs-body-color);
     --graph-editor-muted: var(--bs-secondary-color);
     --graph-editor-panel-bg: var(--bs-tertiary-bg);
-    --graph-editor-border: var(--bs-border-color);
-    --graph-editor-border-subtle: var(--bs-border-color-translucent);
+    --graph-editor-border: var(--editor-border-color, var(--bs-border-color));
+    --graph-editor-border-subtle: var(--editor-border-color, var(--bs-border-color));
     --graph-editor-accent: var(--bs-primary);
     --graph-editor-danger: var(--bs-danger);
     --graph-editor-success: var(--bs-success);
-    --graph-editor-radius: var(--bs-border-radius);
-    --graph-editor-border-width: var(--bs-border-width);
+    --graph-editor-radius: var(--editor-border-radius, var(--bs-border-radius));
+    --graph-editor-border-width: var(--editor-border-width, var(--bs-border-width, 1px));
     --graph-editor-node-border-width: 4px;
     --graph-editor-icon-size: 1.35rem;
     --graph-editor-icon-button-size: 1.35rem;

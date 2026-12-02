@@ -23,3 +23,5 @@
 @import './src/canvas/nodes.css';
 @import './src/canvas/choices.css';
 @import './src/canvas/handles.css';
+
+@import './src/shell/workspace.css';

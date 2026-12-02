@@ -17,6 +17,7 @@ const required = [
     'src/primitives/flex.css',
     'src/shell/toolbar.css',
     'src/shell/cards.css',
+    'src/shell/workspace.css',
     'src/shell/modals.css',
     'src/shell/panels.css',
     'src/shell/dropdowns.css',

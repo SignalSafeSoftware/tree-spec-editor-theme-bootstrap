@@ -291,3 +291,57 @@
     font-size: 0.875rem;
     text-align: start;
 }
+
+
+.graph-editor-icon--prompt {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-inline-end: 0.375rem;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M9.5 8a2.5 2.5 0 1 1 4.2 1.8c-1 .7-1.7 1-1.7 2.2' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='15' r='1' fill='white'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+
+.graph-editor-outline-icon {
+    display: inline-block;
+    font-family: bootstrap-icons, sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    vertical-align: -0.125em;
+}
+.graph-editor-outline-icon--down::before { content: "\f282"; }
+.graph-editor-outline-icon--right::before { content: "\f285"; }
+.graph-editor-outline-icon--duplicate::before { content: "\f3c2"; }
+.graph-editor-outline-icon--add::before { content: "\f4fe"; }
+.graph-editor-outline-icon--delete::before { content: "\f5de"; }
+.graph-editor-outline-icon--choice::before { content: "\f549"; }
+.graph-editor-outline-choice .graph-editor-outline-icon { margin-inline-end: 0.5rem; }
+.graph-editor-root .graph-editor-outline-action {
+    padding: 0;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.graph-editor-root .graph-editor-outline-action:hover:not(:disabled) {
+    color: var(--graph-editor-accent);
+    background: transparent;
+}
+.graph-editor-root .graph-editor-outline-action.graph-editor-btn--danger .graph-editor-outline-icon {
+    color: var(--graph-editor-danger) !important;
+}
+.graph-editor-root .graph-editor-outline-action:disabled .graph-editor-outline-icon {
+    color: var(--graph-editor-muted) !important;
+}
+.graph-editor-outline-action:focus-visible {
+    outline: 2px solid var(--graph-editor-accent);
+    outline-offset: 1px;
+}

@@ -1,9 +1,8 @@
+# tree-spec-editor-theme-bootstrap 0.3.16 — 2026-12-02
+
+Own the shared graph workspace layout, 25/50/25 columns, fixed panel headers, visible body scrollbars and consistent editor tokens.
+
 # Changelog
-
-## 0.3.9 — 2026-11-23
-
-- Publish npm releases through GitHub Actions OIDC trusted publishing.
-- Document the designated publisher, validation and token retirement process.
 
 ## [Unreleased]
 
@@ -20,3 +19,10 @@
 
 - Preserve Step 5 responsive choice header/action wrapping, proportional nested insets, fixed information-table layout and long-value wrapping. Add package-owned narrow-width and enlarged-text layout verification.
 - Refresh current README, release preparation and package compatibility documentation.
+
+Prompt nodes use the shared outlined question-bubble icon beside their key, with a Prompt tooltip and accessible label.
+
+Style expandable node/choice outlines, keyboard focus, and selection-based inspector alignment.
+
+Align graph-outline chevrons, duplicate/add/delete actions and child-choice icons with the slide editor. Duplication remains an optional host action.
+
