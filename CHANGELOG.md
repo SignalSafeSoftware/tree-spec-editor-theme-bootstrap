@@ -1,3 +1,7 @@
+## 0.3.17 — 2026-12-02
+
+Refresh the exact archive approval metadata for the unified editor theme release. Version 0.3.16 was not published.
+
 # tree-spec-editor-theme-bootstrap 0.3.16 — 2026-12-02
 
 Own the shared graph workspace layout, 25/50/25 columns, fixed panel headers, visible body scrollbars and consistent editor tokens.
@@ -25,4 +29,3 @@ Prompt nodes use the shared outlined question-bubble icon beside their key, with
 Style expandable node/choice outlines, keyboard focus, and selection-based inspector alignment.
 
 Align graph-outline chevrons, duplicate/add/delete actions and child-choice icons with the slide editor. Duplication remains an optional host action.
-
