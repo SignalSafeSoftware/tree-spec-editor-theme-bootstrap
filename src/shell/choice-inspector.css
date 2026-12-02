@@ -5,7 +5,7 @@
 .graph-editor-choice-inspector-header {
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--editor-field-gap, 0.75rem);
 }
 
 /* Allow fields and actions to take separate rows before values collapse. */
@@ -54,8 +54,30 @@
     transform: rotate(90deg);
 }
 
-/* Keep nested choice insets proportional when enlarged text narrows the card. */
+/* Match the shared inspector body inset at every panel width. */
 .graph-editor-list__item--choice-inspector {
-    padding-inline: min(0.75rem, 3%);
-    padding-block: 0.5rem;
+    padding: var(--editor-panel-padding, 0.75rem);
+}
+
+.graph-editor-choice-toggle {min-width:0;}
+.graph-editor-choice-toggle > .graph-editor-text--truncate {flex:1;}
+
+.graph-editor-inspector--selection > :first-child {
+    margin-top: 0;
+}
+
+/* Selection inspectors contain fields rather than selectable list cards. */
+.graph-editor-inspector--selection .graph-editor-field-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--editor-field-gap, 0.75rem);
+}
+.graph-editor-inspector--selection .graph-editor-field-stack > * {
+    margin-block: 0;
+}
+.graph-editor-inspector--selection .graph-editor-field-stack .graph-editor-field__label {
+    margin-block: 0 var(--editor-label-gap, 0.25rem);
+}
+.graph-editor-inspector--selection .graph-editor-choice-inspector-header > .graph-editor-flex {
+    gap: var(--editor-field-gap, 0.75rem);
 }
