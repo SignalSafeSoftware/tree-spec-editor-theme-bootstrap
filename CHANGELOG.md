@@ -12,6 +12,11 @@ Own the shared graph workspace layout, 25/50/25 columns, fixed panel headers, vi
 
 # Changelog
 
+## 0.3.21 — 2026-12-03
+
+- Consolidate the choice-toggle selector without changing its cascade or sizing.
+- Commit the dependency lockfile so Sonar can complete dependency analysis, and bound CI jobs.
+
 ## [Unreleased]
 
 ## [0.3.8] - 2026-11-15
