@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/tree-spec-editor-theme-bootstrap",
-    "version": "0.3.20",
+    "version": "0.3.21",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/SignalSafeSoftware/tree-spec-editor-theme-bootstrap.git"
@@ -41,5 +41,6 @@
         "css",
         "bootstrap",
         "signalsafe"
-    ]
+    ],
+    "packageManager": "npm@11.21.2"
 }

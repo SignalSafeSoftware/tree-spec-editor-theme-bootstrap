@@ -33,6 +33,7 @@
 
 .graph-editor-choice-toggle {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: 0.5rem;
     width: 100%;
@@ -59,7 +60,6 @@
     padding: var(--editor-panel-padding, 0.75rem);
 }
 
-.graph-editor-choice-toggle {min-width:0;}
 .graph-editor-choice-toggle > .graph-editor-text--truncate {flex:1;}
 
 .graph-editor-inspector--selection > :first-child {

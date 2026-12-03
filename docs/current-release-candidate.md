@@ -1,3 +1,9 @@
+# Current release preparation: @signalsafe/tree-spec-editor-theme-bootstrap 0.3.21
+
+Compatible CSS-only quality patch based on published 0.3.20. The duplicate choice-toggle selector is consolidated with identical declarations. A committed npm lockfile enables complete dependency analysis. CI jobs have explicit time limits.
+
+Publication is authorized by the current package-quality request. Retain the existing immutable-tag OIDC publisher and exact archive seal. Verify tests, coverage, smoke, layout checks, remote analysis, and registry bytes before dependent adoption.
+
 # Current npm release: @signalsafe/tree-spec-editor-theme-bootstrap 0.3.9
 
 The trusted-publishing migration prepares patch `0.3.9` under immutable
