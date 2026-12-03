@@ -1,3 +1,7 @@
+## 0.3.20 — 2026-12-03
+
+Unify outline action sizes, preserve authored badge foreground colors and highlight selected edges without changing line or arrowhead size. Support transparent wrapped labels and right-aligned start markers.
+
 ## 0.3.17 — 2026-12-02
 
 Refresh the exact archive approval metadata for the unified editor theme release. Version 0.3.16 was not published.
@@ -29,3 +33,11 @@ Prompt nodes use the shared outlined question-bubble icon beside their key, with
 Style expandable node/choice outlines, keyboard focus, and selection-based inspector alignment.
 
 Align graph-outline chevrons, duplicate/add/delete actions and child-choice icons with the slide editor. Duplication remains an optional host action.
+
+## 0.3.18 (local, unreleased)
+
+- Add bounded, wrapping canvas edge labels positioned in separate routing lanes.
+
+- Make canvas edge-label backgrounds transparent by default.
+
+- Align graph icon artwork to the content/slide editors’ 1rem size with 1.5rem action targets.

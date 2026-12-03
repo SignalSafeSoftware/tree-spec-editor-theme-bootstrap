@@ -295,8 +295,8 @@
 
 .graph-editor-icon--prompt {
     display: inline-block;
-    width: 1.1em;
-    height: 1.1em;
+    width: var(--graph-editor-icon-size);
+    height: var(--graph-editor-icon-size);
     margin-inline-end: 0.375rem;
     vertical-align: -0.125em;
     background-color: currentColor;
@@ -306,6 +306,10 @@
 
 .graph-editor-outline-icon {
     display: inline-block;
+    inline-size: var(--graph-editor-icon-size);
+    block-size: var(--graph-editor-icon-size);
+    font-size: var(--graph-editor-icon-size);
+    flex-shrink: 0;
     font-family: bootstrap-icons, sans-serif;
     font-style: normal;
     font-weight: normal;
@@ -316,15 +320,31 @@
 .graph-editor-outline-icon--right::before { content: "\f285"; }
 .graph-editor-outline-icon--duplicate::before { content: "\f3c2"; }
 .graph-editor-outline-icon--add::before { content: "\f4fe"; }
+.graph-editor-outline-icon--move-up::before { content: "\f148"; }
+.graph-editor-outline-icon--move-down::before { content: "\f128"; }
 .graph-editor-outline-icon--delete::before { content: "\f5de"; }
 .graph-editor-outline-icon--choice::before { content: "\f549"; }
 .graph-editor-outline-choice .graph-editor-outline-icon { margin-inline-end: 0.5rem; }
+.graph-editor-outline-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-inline-start: auto;
+}
 .graph-editor-root .graph-editor-outline-action {
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     min-width: 1.5rem;
     min-height: 1.5rem;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--graph-editor-radius);
     background: transparent;
     color: inherit;
     font-size: 1rem;
@@ -332,15 +352,22 @@
     flex-shrink: 0;
 }
 .graph-editor-root .graph-editor-outline-action:hover:not(:disabled) {
-    color: var(--graph-editor-accent);
+    color: inherit;
     background: transparent;
+}
+.graph-editor-root .graph-editor-outline-action:focus-visible {
+    outline: 2px solid var(--graph-editor-text);
+    outline-offset: -2px;
+    box-shadow: none;
+}
+.graph-editor-root .graph-editor-outline-action:disabled {
+    opacity: var(--bs-btn-disabled-opacity, .65);
+    cursor: default;
 }
 .graph-editor-root .graph-editor-outline-action.graph-editor-btn--danger .graph-editor-outline-icon {
     color: var(--graph-editor-danger) !important;
 }
-.graph-editor-root .graph-editor-outline-action:disabled .graph-editor-outline-icon {
-    color: var(--graph-editor-muted) !important;
-}
+
 .graph-editor-outline-action:focus-visible {
     outline: 2px solid var(--graph-editor-accent);
     outline-offset: 1px;

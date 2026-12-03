@@ -38,6 +38,11 @@
     color: var(--bs-emphasis-color) !important;
 }
 
-.graph-editor-canvas-choice-selected span:not(.badge) {
+.graph-editor-canvas-choice-selected span:not(.badge):not(.graph-editor-badge) {
     color: var(--bs-emphasis-color) !important;
+}
+
+/* Highlight selection without changing the edge path or marker dimensions. */
+.graph-editor-root .react-flow__edge.selected .react-flow__edge-path {
+    filter: drop-shadow(0 0 3px var(--bs-primary, #0d6efd));
 }
