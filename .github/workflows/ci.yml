@@ -15,8 +15,8 @@ env:
     PUBLISH_NODE_VERSION: "24"
 
 jobs:
-    checks:
-        name: Checks (Node ${{ matrix.node-version }})
+    package-checks:
+        name: Package checks (Node ${{ matrix.node-version }})
         timeout-minutes: 15
         runs-on: ubuntu-latest
         strategy:
@@ -30,6 +30,15 @@ jobs:
               with:
                   node-version: ${{ matrix.node-version }}
 
+            - name: Pin the owning npm version
+              run: npm install --global npm@11.21.2 --ignore-scripts
+
+            - name: Verify the complete frozen dependency graph
+              run: npm ci --ignore-scripts
+
+            - name: Audit every locked dependency at all severities
+              run: npm audit --package-lock-only --include=dev --include=optional --include=peer --audit-level=info
+
             - name: Verify all development scripts with full coverage
               run: npm run test:coverage
 
@@ -41,7 +50,7 @@ jobs:
 
     smoke-package:
         name: Smoke package (Node ${{ matrix.node-version }})
-        needs: [checks]
+        needs: [package-checks]
         timeout-minutes: 15
         runs-on: ubuntu-latest
         strategy:
@@ -57,6 +66,97 @@ jobs:
 
             - name: Smoke-test packed artifact
               run: npm run smoke:package
+
+    layout:
+        name: Packed theme layout (Chromium, Node 24)
+        needs: package-checks
+        timeout-minutes: 20
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: "24"
+
+            - name: Pin the owning npm version
+              run: npm install --global npm@11.21.2 --ignore-scripts
+
+            - name: Install locked browser regression tooling
+              run: npm ci --ignore-scripts
+
+            - name: Install Chromium and its supported system fonts
+              run: node node_modules/playwright/cli.js install --with-deps chromium --only-shell
+
+            - name: Install the normal packed candidate
+              run: |
+                  mkdir -p "$RUNNER_TEMP/theme-artifacts" "$RUNNER_TEMP/theme-consumer"
+                  npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/theme-artifacts"
+                  npm install --prefix "$RUNNER_TEMP/theme-consumer" --ignore-scripts --strict-peer-deps --no-audit --no-fund "$RUNNER_TEMP"/theme-artifacts/*.tgz
+
+            - name: Check native values, labels, scrolling and Info bounds at enlarged text
+              run: |
+                  node scripts/check-choice-header-layout.mjs node_modules/playwright/index.mjs "$RUNNER_TEMP/theme-consumer/node_modules/@signalsafe/tree-spec-editor-theme-bootstrap" "$RUNNER_TEMP/choice-layout.json"
+                  node scripts/check-info-layout.mjs node_modules/playwright/index.mjs "$RUNNER_TEMP/theme-consumer/node_modules/@signalsafe/tree-spec-editor-theme-bootstrap" "$RUNNER_TEMP/info-layout.json"
+                  test -s "$RUNNER_TEMP/choice-layout.json"
+                  test -s "$RUNNER_TEMP/info-layout.json"
+
+    scan:
+        name: SonarCloud analysis
+        needs: [package-checks, smoke-package, layout]
+        if: >-
+            ${{ !cancelled() && github.ref_type != 'tag' &&
+            (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        timeout-minutes: 20
+        runs-on: ubuntu-latest
+        steps:
+            - name: Require successful package and dependency checks
+              env:
+                  PACKAGE_RESULT: ${{ needs.package-checks.result }}
+                  SMOKE_RESULT: ${{ needs.smoke-package.result }}
+                  LAYOUT_RESULT: ${{ needs.layout.result }}
+              run: |
+                  test "$PACKAGE_RESULT" = success
+                  test "$SMOKE_RESULT" = success
+                  test "$LAYOUT_RESULT" = success
+
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: SonarCloud analysis
+              uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
+              with:
+                  args: -Dsonar.qualitygate.wait=true
+              env:
+                  SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+
+    checks:
+        name: Checks (Node ${{ matrix.node-version }})
+        needs: [package-checks, smoke-package, layout, scan]
+        if: always()
+        timeout-minutes: 5
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node-version: ["22", "24"]
+        steps:
+            - name: Require package, dependency and eligible Sonar verification
+              env:
+                  PACKAGE_RESULT: ${{ needs.package-checks.result }}
+                  SMOKE_RESULT: ${{ needs.smoke-package.result }}
+                  LAYOUT_RESULT: ${{ needs.layout.result }}
+                  SCAN_RESULT: ${{ needs.scan.result }}
+                  ANALYSIS_ELIGIBLE: ${{ github.ref_type != 'tag' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+              run: |
+                  test "$PACKAGE_RESULT" = success
+                  test "$SMOKE_RESULT" = success
+                  test "$LAYOUT_RESULT" = success
+                  if [ "$ANALYSIS_ELIGIBLE" = true ]; then
+                    test "$SCAN_RESULT" = success
+                  else
+                    test "$SCAN_RESULT" = skipped
+                  fi
 
     publish:
         permissions:

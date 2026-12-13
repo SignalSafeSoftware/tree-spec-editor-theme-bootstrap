@@ -16,7 +16,7 @@
 }
 
 .graph-editor-card__body {
-    padding: var(--editor-panel-padding, 0.75rem);
+    padding: min(var(--editor-panel-padding, 0.75rem), 5%);
 }
 
 .graph-editor-card__footer {

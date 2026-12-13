@@ -1,3 +1,8 @@
+## 0.3.22 — 2026-12-13
+
+- Bound card-body and choice-inspector insets by their containing width so native select values remain readable in narrow panels at 200% text. Wide-panel insets and flush bodies retain their existing values.
+- Verify real Chromium layout against the installed normal archive in required CI, including enlarged text and enabled/disabled states.
+
 ## 0.3.20 — 2026-12-03
 
 Unify outline action sizes, preserve authored badge foreground colors and highlight selected edges without changing line or arrowhead size. Support transparent wrapped labels and right-aligned start markers.
