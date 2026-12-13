@@ -1,8 +1,23 @@
-# Current release preparation: @signalsafe/tree-spec-editor-theme-bootstrap 0.3.21
+# Current release preparation: @signalsafe/tree-spec-editor-theme-bootstrap 0.3.22
+
+Compatible CSS-only layout patch. Card-body and choice-inspector insets shrink
+proportionally in narrow containers to preserve native select text at 200% text.
+Wide-panel insets, flush bodies, semantic classes and the stylesheet export remain
+unchanged. Playwright is development-only regression tooling.
+
+Required CI checks install the normal packed artifact and run real Chromium
+choice-header and Info-table checks at 320, 430 and 1280 pixels with 100% and 200%
+text. Unit coverage continues to verify the harness failure paths independently.
+The historical 0.3.21 archive and `release-artifact.json` seal remain unchanged.
+This candidate requires its own reviewed archive approval before any future
+publication; the retained historical seal deliberately blocks publishing it.
+No registry publication, tag, host pin update or host adoption is included here.
+
+## Historical 0.3.21 release preparation
 
 Compatible CSS-only quality patch based on published 0.3.20. The duplicate choice-toggle selector is consolidated with identical declarations. A committed npm lockfile enables complete dependency analysis. CI jobs have explicit time limits.
 
-Publication is authorized by the current package-quality request. Retain the existing immutable-tag OIDC publisher and exact archive seal. Verify tests, coverage, smoke, layout checks, remote analysis, and registry bytes before dependent adoption.
+That earlier preparation recorded publication authorization for its own request. Retain the existing immutable-tag OIDC publisher and exact archive seal. Verify tests, coverage, smoke, layout checks, remote analysis, and registry bytes before dependent adoption.
 
 # Current npm release: @signalsafe/tree-spec-editor-theme-bootstrap 0.3.9
 
