@@ -32,7 +32,7 @@
         "smoke:package": "node scripts/smoke-package.mjs",
         "publish:dry-run": "npm pack --dry-run",
         "test": "node --test tests/*.test.mjs",
-        "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.mjs"
+        "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage.lcov tests/*.test.mjs"
     },
     "keywords": [
         "tree-spec",

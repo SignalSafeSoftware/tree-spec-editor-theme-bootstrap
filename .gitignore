@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+coverage.lcov
+sonar-verification.json
+.scannerwork/
+*.tgz
+__pycache__/
+.coverage
+native-coverage-revision.txt
