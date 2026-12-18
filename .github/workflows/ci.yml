@@ -183,7 +183,7 @@ jobs:
                   "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage run --rcfile=/dev/null --branch --source=.codex/skills/sonar-code-audit/scripts --omit='*/test_verify_*.py' -m unittest discover -s .codex/skills/sonar-code-audit/scripts -p 'test_verify_*.py'
                   "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage report --rcfile=/dev/null --fail-under=100
                   "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage xml --rcfile=/dev/null -o coverage/sonar-policy.xml
-                  uv tool run --no-build --from pip-audit==2.10.1 pip-audit --strict --require-hashes --no-deps --disable-pip --progress-spinner off -r .codex/skills/sonar-code-audit/requirements.txt
+                  uv tool run --no-build --from pip-audit==2.10.1 pip-audit --strict --require-hashes --disable-pip --progress-spinner off -r .codex/skills/sonar-code-audit/requirements.txt
                   python3 - <<'PYTHON'
                   import json
                   import sys
